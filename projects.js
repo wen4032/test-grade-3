@@ -1,1 +1,99 @@
-!function(n,r){"object"==typeof module&&module.exports?module.exports=r():n.Projects=r()}("undefined"!=typeof self?self:this,function(){"use strict";var n=[{id:"sprint50",name:"50米",short:"50米",kind:"timed",unit:"秒",dir:"lower",digits:2,placeholder:"7.85"},{id:"run800",name:"800米",short:"800米",kind:"timed",unit:"",dir:"lower",clock:!0},{id:"run1000",name:"1000米",short:"1000米",kind:"timed",unit:"",dir:"lower",clock:!0},{id:"longjump",name:"立定跳远",short:"跳远",kind:"measure",unit:"厘米",dir:"higher",digits:0,step:1,min:0,max:350,placeholder:"185"},{id:"sitreach",name:"坐位体前屈",short:"体前屈",kind:"measure",unit:"厘米",dir:"higher",digits:1,step:.5,min:-30,max:60,placeholder:"12.5"},{id:"pullup",name:"引体向上",short:"引体",kind:"count",unit:"个",dir:"higher",digits:0,step:1,min:0,max:80,placeholder:"8"},{id:"situp",name:"仰卧起坐",short:"仰卧",kind:"count",unit:"个",dir:"higher",digits:0,step:1,min:0,max:120,placeholder:"42"}],r={};n.forEach(function(n){r[n.id]=n});var t=n.map(function(n){return n.id});function i(t){return r[t]||n[0]}function e(n){return i(n).digits||0}function u(n,r){var t=i(n);if(null==r||"number"!=typeof r||!isFinite(r))return"—";if(t.clock){var u=Math.round(r);return Math.floor(u/60)+"'"+(String(u%60).padStart(2,"0")+'"')}return Number(r).toFixed(e(n))}function l(n,r,t){return!(null==r||!isFinite(r))&&(null==t||!isFinite(t)||("lower"===i(n).dir?r<t:r>t))}function o(n,r){var t="lower"===i(n).dir,e=(r||[]).filter(function(n){return n&&null!=n.v&&!n.foul&&isFinite(n.v)}).sort(function(n,r){return t?n.v-r.v:r.v-n.v}),u=0,l=null;return e.forEach(function(n,r){(null==l||Math.abs(n.v-l)>1e-9)&&(u=r+1,l=n.v),n.rank=u}),(r||[]).forEach(function(n){e.some(function(r){return r===n})||(n.rank=null)}),e.concat((r||[]).filter(function(n){return null==n.v||n.foul||!isFinite(n.v)}))}var f={sprint50:{"男":[[100,7.8,7.5,7.3],[95,7.9,7.6,7.4],[90,8,7.7,7.5],[85,8.1,7.8,7.6],[80,8.2,7.9,7.7],[78,8.4,8.1,7.9],[76,8.6,8.3,8.1],[74,8.8,8.5,8.3],[72,9,8.7,8.5],[70,9.2,8.9,8.7],[68,9.4,9.1,8.9],[66,9.6,9.3,9.1],[64,9.8,9.5,9.3],[62,10,9.7,9.5],[60,10.2,9.9,9.7],[50,10.4,10.1,9.9],[40,10.6,10.3,10.1],[30,10.8,10.5,10.3],[20,11,10.7,10.5],[10,11.2,10.9,10.7]],"女":[[100,8.1,8,7.9],[95,8.2,8.1,8],[90,8.3,8.2,8.1],[85,8.6,8.5,8.4],[80,8.9,8.8,8.7],[78,9.1,9,8.9],[76,9.3,9.2,9.1],[74,9.5,9.4,9.3],[72,9.7,9.6,9.5],[70,9.9,9.8,9.7],[68,10.1,10,9.9],[66,10.3,10.2,10.1],[64,10.5,10.4,10.3],[62,10.7,10.6,10.5],[60,10.9,10.8,10.7],[50,11.1,11,10.9],[40,11.3,11.2,11.1],[30,11.5,11.4,11.3],[20,11.7,11.6,11.5],[10,11.9,11.8,11.7]]},longjump:{"男":[[100,225,240,250],[95,218,233,245],[90,211,226,240],[85,203,218,233],[80,195,210,225],[78,191,206,221],[76,187,202,217],[74,183,198,213],[72,179,194,209],[70,175,190,205],[68,171,186,201],[66,167,182,197],[64,163,178,193],[62,159,174,189],[60,155,170,185],[50,150,165,180],[40,145,160,175],[30,140,155,170],[20,135,150,165],[10,130,145,160]],"女":[[100,196,200,202],[95,190,194,196],[90,184,188,190],[85,177,181,183],[80,170,174,176],[78,167,171,173],[76,164,168,170],[74,161,165,167],[72,158,162,164],[70,155,159,161],[68,152,156,158],[66,149,153,155],[64,146,150,152],[62,143,147,149],[60,140,144,146],[50,135,139,141],[40,130,134,136],[30,125,129,131],[20,120,124,126],[10,115,119,121]]},sitreach:{"男":[[100,17.6,19.6,21.6],[95,15.9,17.7,19.7],[90,14.2,15.8,17.8],[85,12.3,13.7,15.8],[80,10.4,11.6,13.8],[78,9.1,10.3,12.4],[76,7.8,9,11],[74,6.5,7.7,9.6],[72,5.2,6.4,8.2],[70,3.9,5.1,6.8],[68,2.6,3.8,5.4],[66,1.3,2.5,4],[64,0,1.2,2.6],[62,-1.3,-.1,1.2],[60,-2.6,-1.4,-.2],[50,-3.8,-2.6,-1.4],[40,-5,-3.8,-2.6],[30,-6.2,-5,-3.8],[20,-7.4,-6.2,-5],[10,-8.6,-7.4,-6.2]],"女":[[100,21.8,22.7,23.5],[95,20.1,21,21.8],[90,18.4,19.3,20.1],[85,16.7,17.6,18.4],[80,15,15.9,16.7],[78,13.7,14.6,15.4],[76,12.4,13.3,14.1],[74,11.1,12,12.8],[72,9.8,10.7,11.5],[70,8.5,9.4,10.2],[68,7.2,8.1,8.9],[66,5.9,6.8,7.6],[64,4.6,5.5,6.3],[62,3.3,4.2,5],[60,2,2.9,3.7],[50,1.2,1.7,2.5],[40,.4,.5,1.3],[30,-.4,-.7,.1],[20,-1.2,-1.9,-1.1],[10,-2,-3.1,-2.3]]},pullup:{"男":[[100,13,14,15],[95,12,13,14],[90,11,12,13],[85,10,11,12],[80,9,10,11],null,[76,8,9,10],null,[72,7,8,9],null,[68,6,7,8],null,[64,5,6,7],null,[60,4,5,6],[50,3,4,5],[40,2,3,4],[30,1,2,3],[20,null,1,2],[10,null,null,1]]},situp:{"女":[[100,50,51,52],[95,48,49,50],[90,46,47,48],[85,43,44,45],[80,40,41,42],[78,38,39,40],[76,36,37,38],[74,34,35,36],[72,32,33,34],[70,30,31,32],[68,28,29,30],[66,26,27,28],[64,24,25,26],[62,22,23,24],[60,20,21,22],[50,18,19,20],[40,16,17,18],[30,14,15,16],[20,12,13,14],[10,10,11,12]]},run1000:{"男":[[100,235,230,220],[95,245,235,225],[90,255,240,230],[85,262,247,237],[80,270,255,245],[78,275,260,250],[76,280,265,255],[74,285,270,260],[72,290,275,265],[70,295,280,270],[68,300,285,275],[66,305,290,280],[64,310,295,285],[62,315,300,290],[60,320,305,295],[50,340,325,315],[40,360,345,335],[30,380,365,355],[20,400,385,375],[10,420,405,395]]},run800:{"女":[[100,215,210,205],[95,222,217,212],[90,229,224,219],[85,237,232,227],[80,245,240,235],[78,250,245,240],[76,255,250,245],[74,260,255,250],[72,265,260,255],[70,270,265,260],[68,275,270,265],[66,280,275,270],[64,285,280,275],[62,290,285,280],[60,295,290,285],[50,305,300,295],[40,315,310,305],[30,325,320,315],[20,335,330,325],[10,345,340,335]]}},a={sprint50:.2,run1000:.2,run800:.2,sitreach:.1,longjump:.1,pullup:.1,situp:.1};function c(n){var r=parseInt(n,10);return 1===r||2===r||3===r?r:2}function d(n){return a[n]||0}function s(n){return null!=n&&isFinite(n)?n>=90?"优秀":n>=80?"良好":n>=60?"及格":"不及格":null}return{LIST:n,IDS:t,get:i,has:function(n){return!!r[n]},isTimed:function(n){return"timed"===i(n).kind},digitsOf:e,unitOf:function(n){return i(n).unit||""},kindLabel:function(n){var r=i(n).kind;return"timed"===r?"计时":"measure"===r?"测量":"计数"},fmt:u,fmtUnit:function(n,r){var t=i(n);return null==r?"—":t.clock?u(n,r):u(n,r)+(t.unit?" "+t.unit:"")},better:l,bestOf:function(n,r){var t=null;return(r||[]).forEach(function(r){r&&!r.foul&&"number"==typeof r.v&&isFinite(r.v)&&(null==t||l(n,r.v,t))&&(t=r.v)}),t},lastOf:function(n,r){for(var t=r||[],i=t.length-1;i>=0;i--){var e=t[i];if(e&&!e.foul&&"number"==typeof e.v&&isFinite(e.v))return e.v}return null},rankRows:o,rankByGender:function(n,r){var t=[];return["男","女"].forEach(function(i){var e=(r||[]).filter(function(n){return("女"===n.gender?"女":"男")===i});e.length&&(t=t.concat(o(n,e)))}),t},scoreOf:function(n,r,t,e){if(null==t||"number"!=typeof t||!isFinite(t))return null;var u=f[n]&&f[n]["女"===r?"女":"男"];if(!u)return null;for(var l=c(e),o="lower"===i(n).dir,a=0;a<u.length;a++){var d=u[a];if(d){var s=d[l];if(null!=s&&(o?t<=s+1e-9:t>=s-1e-9))return{s:d[0],grade:l}}}return{s:0,grade:l}},scored:function(n,r){return!(!f[n]||!f[n]["女"===r?"女":"男"])},weightOf:d,totalOf:function(n){var r=0,t=0,i=0;if(Object.keys(n||{}).forEach(function(e){var u=n[e],l=d(e);null!=u&&l&&(r+=u*l,t+=l,i++)}),!t)return null;var e=r/t;return{total:e,w:t,n:i,level:s(e)}},levelOf:s,gradeIndex:c,GB:f,GB_WEIGHT:a}});
+!function(n,r){"object"==typeof module&&module.exports?module.exports=r():n.Projects=r()}("undefined"!=typeof self?self:this,function(){"use strict";
+/* 体育中考评分 · 项目定义与评分标准（依据中教体通〔2026〕119号 附件3） */
+var LIST=[{"id":"shotput","name":"投掷实心球","short":"实心球","kind":"measure","unit":"米","dir":"higher","digits":2,"step":0.01,"min":0,"max":30,"placeholder":"112","g":"both"},{"id":"pullup","name":"引体向上","short":"引体","kind":"count","unit":"个","dir":"higher","digits":0,"step":1,"min":0,"max":100,"placeholder":"60","g":"male"},{"id":"situp","name":"一分钟仰卧起坐","short":"仰卧起坐","kind":"count","unit":"个","dir":"higher","digits":0,"step":1,"min":0,"max":100,"placeholder":"60","g":"female"},{"id":"longjump","name":"立定跳远","short":"跳远","kind":"measure","unit":"厘米","dir":"higher","digits":0,"step":1,"min":0,"max":400,"placeholder":"200","g":"both"},{"id":"triplejump","name":"三级连续蛙跳","short":"三级蛙跳","kind":"measure","unit":"米","dir":"higher","digits":2,"step":0.01,"min":0,"max":30,"placeholder":"7","g":"both"},{"id":"rope","name":"一分钟跳绳","short":"跳绳","kind":"count","unit":"次","dir":"higher","digits":0,"step":1,"min":0,"max":300,"placeholder":"180","g":"both"},{"id":"sprint50","name":"50米跑","short":"50米","kind":"timed","unit":"秒","dir":"lower","digits":2,"placeholder":"8","g":"both"},{"id":"run200","name":"200米跑","short":"200米","kind":"timed","unit":"秒","dir":"lower","digits":2,"placeholder":"30","g":"both"},{"id":"basketball","name":"篮球","short":"篮球","kind":"timed","unit":"秒","dir":"lower","digits":1,"placeholder":"35","g":"both"},{"id":"volleyball","name":"排球","short":"排球","kind":"timed","unit":"秒","dir":"lower","digits":1,"placeholder":"40","g":"both"},{"id":"swim100","name":"100米游泳","short":"游泳","kind":"timed","unit":"","dir":"lower","digits":0,"clock":true,"placeholder":"150","g":"both"},{"id":"run1000","name":"1000米跑","short":"1000米","kind":"timed","unit":"","dir":"lower","digits":0,"clock":true,"placeholder":"230","g":"male"},{"id":"run800","name":"800米跑","short":"800米","kind":"timed","unit":"","dir":"lower","digits":0,"clock":true,"placeholder":"230","g":"female"}],GB={"run1000":{"男":[[120,205],[115,210],[110,215],[105,220],[100,225],[95,235],[90,242],[85,249],[80,255],[75,261],[70,266],[65,272],[60,277],[55,282],[50,287],[45,292],[40,296],[35,301],[30,305],[25,309],[20,312],[15,314],[10,316],[5,319],[0,322]]},"run800":{"女":[[120,190],[115,195],[110,200],[105,205],[100,210],[95,220],[90,226],[85,232],[80,237],[75,243],[70,249],[65,254],[60,260],[55,266],[50,271],[45,277],[40,281],[35,286],[30,290],[25,294],[20,297],[15,299],[10,301],[5,304],[0,340]]},"swim100":{"男":[[120,118],[115,131],[110,144],[105,157],[100,170],[95,175],[90,180],[85,185],[80,190],[75,198],[70,206],[65,214],[60,222],[55,230],[50,238],[45,246],[40,254],[35,262],[30,270],[25,278],[20,286],[15,294],[10,302],[5,310],[0,318]],"女":[[120,138],[115,151],[110,164],[105,177],[100,190],[95,195],[90,200],[85,205],[80,210],[75,218],[70,226],[65,234],[60,242],[55,250],[50,258],[45,266],[40,274],[35,282],[30,290],[25,298],[20,306],[15,314],[10,322],[5,330],[0,338]]},"pullup":{"男":[[120,17.0],[115,16.0],[110,15.0],[105,14.0],[100,13.0],[95,12.0],[90,11.0],[85,10.0],[80,9.0],[75,8.0],[70,7.0],[65,6.0],[60,5.0],[50,4.0],[40,3.0],[30,2.0],[20,1.0],[0,0.0]]},"situp":{"女":[[120,58.0],[115,56.0],[110,54.0],[105,52.0],[100,50.0],[95,45.0],[90,40.0],[85,38.0],[80,36.0],[75,34.0],[70,32.0],[65,30.0],[60,28.0],[55,26.0],[50,24.0],[45,22.0],[40,20.0],[35,18.0],[30,16.0],[25,14.0],[20,12.0],[15,10.0],[10,8.0],[5,6.0],[0,4.0]]},"shotput":{"男":[[120,13.4],[115,12.6],[110,11.8],[105,11.0],[100,10.2],[95,9.4],[90,9.2],[85,9.0],[80,8.8],[75,8.6],[70,8.4],[65,8.2],[60,8.0],[55,7.8],[50,7.6],[45,7.4],[40,7.2],[35,7.0],[30,6.8],[25,6.6],[20,6.4],[15,6.2],[10,6.0],[5,5.8],[0,5.6]],"女":[[120,10.4],[115,9.6],[110,8.8],[105,8.0],[100,7.2],[95,6.4],[90,6.25],[85,6.1],[80,5.95],[75,5.8],[70,5.65],[65,5.5],[60,5.35],[55,5.2],[50,5.05],[45,4.9],[40,4.75],[35,4.6],[30,4.45],[25,4.3],[20,4.15],[15,4.0],[10,3.85],[5,3.7],[0,3.55]]},"rope":{"男":[[120,222.0],[115,212.0],[110,202.0],[105,192.0],[100,182.0],[95,164.0],[90,156.0],[85,148.0],[80,140.0],[75,132.0],[70,124.0],[65,116.0],[60,108.0],[55,100.0],[50,92.0],[45,84.0],[40,76.0],[35,68.0],[30,60.0],[25,52.0],[20,44.0],[15,36.0],[10,28.0],[5,20.0],[0,12.0]],"女":[[120,222.0],[115,212.0],[110,202.0],[105,192.0],[100,182.0],[95,164.0],[90,156.0],[85,148.0],[80,140.0],[75,132.0],[70,124.0],[65,116.0],[60,108.0],[55,100.0],[50,92.0],[45,84.0],[40,76.0],[35,68.0],[30,60.0],[25,52.0],[20,44.0],[15,36.0],[10,28.0],[5,20.0],[0,12.0]]},"longjump":{"男":[[120,280.0],[115,275.0],[110,265.0],[105,255.0],[100,250.0],[95,245.0],[90,240.0],[85,233.0],[80,225.0],[75,221.0],[70,217.0],[65,213.0],[60,209.0],[55,205.0],[50,201.0],[45,197.0],[40,193.0],[35,189.0],[30,185.0],[25,180.0],[20,175.0],[15,170.0],[10,165.0],[5,160.0],[0,155.0]],"女":[[120,237.0],[115,227.0],[110,217.0],[105,207.0],[100,202.0],[95,196.0],[90,190.0],[85,183.0],[80,176.0],[75,173.0],[70,170.0],[65,167.0],[60,164.0],[55,161.0],[50,158.0],[45,155.0],[40,152.0],[35,149.0],[30,146.0],[25,141.0],[20,136.0],[15,131.0],[10,126.0],[5,121.0],[0,116.0]]},"triplejump":{"男":[[120,8.5],[115,8.2],[110,7.9],[105,7.6],[100,7.3],[95,7.0],[90,6.9],[85,6.8],[80,6.7],[75,6.6],[70,6.5],[65,6.4],[60,6.3],[55,6.2],[50,6.1],[45,6.0],[40,5.9],[35,5.8],[30,5.7],[25,5.6],[20,5.5],[15,5.4],[10,5.3],[5,5.2],[0,4.9]],"女":[[120,7.4],[115,7.1],[110,6.8],[105,6.5],[100,6.2],[95,5.9],[90,5.8],[85,5.7],[80,5.6],[75,5.5],[70,5.4],[65,5.3],[60,5.2],[55,5.1],[50,5.0],[45,4.9],[40,4.8],[35,4.7],[30,4.6],[25,4.5],[20,4.4],[15,4.3],[10,4.2],[5,4.1],[0,3.8]]},"run200":{"男":[[120,24.8],[115,25.6],[110,26.4],[105,27.2],[100,28.0],[95,28.6],[90,29.2],[85,29.8],[80,30.4],[75,31.0],[70,31.6],[65,32.2],[60,32.8],[55,33.4],[50,34.0],[45,34.6],[40,35.2],[35,35.8],[30,36.4],[25,37.0],[20,37.6],[15,38.2],[10,38.8],[5,39.4],[0,40.0]],"女":[[120,30.4],[115,31.2],[110,32.0],[105,32.8],[100,33.6],[95,34.2],[90,34.8],[85,35.4],[80,36.0],[75,36.6],[70,37.2],[65,37.8],[60,38.4],[55,39.0],[50,39.6],[45,40.2],[40,40.8],[35,41.4],[30,42.0],[25,42.6],[20,43.2],[15,43.8],[10,44.4],[5,45.0],[0,45.6]]},"sprint50":{"男":[[120,6.9],[115,7.0],[110,7.1],[105,7.2],[100,7.3],[95,7.4],[90,7.5],[85,7.6],[80,7.7],[75,8.2],[70,8.7],[65,9.2],[60,9.7],[55,9.8],[50,9.9],[45,10.0],[40,10.1],[35,10.2],[30,10.3],[25,10.4],[20,10.5],[15,10.6],[10,10.7],[5,11.0],[0,11.8]],"女":[[120,7.5],[115,7.6],[110,7.7],[105,7.8],[100,7.9],[95,8.0],[90,8.1],[85,8.4],[80,8.7],[75,9.2],[70,9.7],[65,10.2],[60,10.7],[55,10.8],[50,10.9],[45,11.0],[40,11.1],[35,11.2],[30,11.3],[25,11.4],[20,11.5],[15,11.6],[10,11.7],[5,11.8],[0,12.0]]},"basketball":{"男":[[100,28.0],[95,29.0],[90,30.5],[85,32.0],[80,33.5],[75,35.5],[70,37.5],[65,39.5],[60,41.5],[55,43.5],[50,45.5],[45,47.5],[40,49.5],[35,51.5],[30,53.5],[25,55.5],[20,57.5],[15,59.5],[10,61.5],[5,63.5],[0,65.5]],"女":[[100,31.5],[95,32.0],[90,33.5],[85,35.0],[80,36.5],[75,38.5],[70,40.5],[65,42.5],[60,44.5],[55,46.5],[50,48.5],[45,50.5],[40,52.5],[35,54.5],[30,56.5],[25,58.5],[20,60.5],[15,62.5],[10,64.5],[5,66.5],[0,68.5]]},"volleyball":{"男":[[100,28.0],[95,29.5],[90,31.0],[85,32.5],[80,34.0],[75,36.0],[70,38.0],[65,40.0],[60,42.0],[55,44.0],[50,46.0],[45,48.0],[40,50.0],[35,52.0],[30,54.0],[25,56.0],[20,58.0],[15,60.0],[10,62.0],[5,64.0],[0,66.0]],"女":[[100,31.5],[95,32.0],[90,33.5],[85,35.0],[80,36.5],[75,38.5],[70,40.5],[65,42.5],[60,44.5],[55,46.5],[50,48.5],[45,50.5],[40,52.5],[35,54.5],[30,56.5],[25,58.5],[20,60.5],[15,62.5],[10,64.5],[5,66.5],[0,68.5]]}};
+var r={};LIST.forEach(function(x){r[x.id]=x});
+var IDS=LIST.map(function(x){return x.id});
+function get(t){return r[t]||LIST[0]}
+function digitsOf(n){return get(n).digits||0}
+function genderOf(n){return get(n).g||"both"}
+function clockOf(n){return !!get(n).clock}
+function isTimed(n){return "timed"===get(n).kind}
+/* both=男女均可；male=仅男；female=仅女 */
+function allowed(n,gender){var g=genderOf(n);return "both"===g||("男"===gender?"male"===g:"female"===g)}
+function listFor(gender){return LIST.filter(function(x){return allowed(x.id,gender)})}
+function fmt(n,val){
+  var t=get(n);
+  if(null==val||"number"!=typeof val||!isFinite(val))return"—";
+  if(t.clock){var u=Math.round(val);return Math.floor(u/60)+"'"+(String(u%60).padStart(2,"0")+'"')}
+  return Number(val).toFixed(digitsOf(n))
+}
+function fmtUnit(n,v){return null==v?"—":clockOf(n)?fmt(n,v):fmt(n,v)+(get(n).unit?" "+get(n).unit:"")}
+function better(n,val,base){
+  if(null==val||!isFinite(val))return!1;
+  if(null==base||!isFinite(base))return!0;
+  return "lower"===get(n).dir?val<base:val>base
+}
+function bestOf(n,records){
+  var best=null;
+  (records||[]).forEach(function(x){
+    if(x&&!x.foul&&"number"==typeof x.v&&isFinite(x.v)&&(null==best||better(n,x.v,best)))best=x.v
+  });return best
+}
+function lastOf(n,records){
+  var a=records||[];for(var i=a.length-1;i>=0;i--){var x=a[i];if(x&&!x.foul&&"number"==typeof x.v&&isFinite(x.v))return x.v}return null
+}
+function rankRows(n,records){
+  var lower="lower"===get(n).dir;
+  var valid=(records||[]).filter(function(x){return x&&null!=x.v&&!x.foul&&isFinite(x.v)})
+    .sort(function(a,b){return lower?a.v-b.v:b.v-a.v});
+  var rank=0,prev=null;
+  valid.forEach(function(x,i){if(null==prev||Math.abs(x.v-prev)>1e-9)rank=i+1;x.rank=rank;prev=x.v});
+  (records||[]).forEach(function(x){valid.some(function(v){return v===x})||(x.rank=null)});
+  return valid.concat((records||[]).filter(function(x){return null==x.v||x.foul||!isFinite(x.v)}))
+}
+function rankByGender(n,records){
+  var out=[];["男","女"].forEach(function(g){
+    var e=(records||[]).filter(function(x){return("女"===x.gender?"女":"男")===g});
+    e.length&&(out=out.concat(rankRows(n,e)))
+  });return out
+}
+/* 线性插值计分（文件注：评分标准以分段分值表示，实际评分按每一分值计算） */
+function scoreOf(n,gender,val){
+  if(null==val||"number"!=typeof val||!isFinite(val))return null;
+  var arr=GB[n]&&GB[n]["女"===gender?"女":"男"];
+  if(!arr||!arr.length)return null;
+  var lower="lower"===get(n).dir;
+  var top=arr[0],end=arr[arr.length-1];
+  if(lower?val<=top[1]:val>=top[1])return{s:top[0]};            /* 优于满分档 */
+  if(lower?val>end[1]:val<end[1])return{s:0};                    /* 差于0分档 */
+  for(var i=0;i<arr.length-1;i++){
+    var a=arr[i],b=arr[i+1];
+    var inSeg=lower?(val>=a[1]&&val<=b[1]):(val<=a[1]&&val>=b[1]);
+    if(inSeg){
+      var ratio=(val-a[1])/(b[1]-a[1]);
+      var sc=a[0]+(b[0]-a[0])*ratio;
+      return{s:Math.round(sc*10)/10}
+    }
+  }
+  return{s:0}
+}
+function scored(n,gender){var t=GB[n]&&GB[n]["女"===gender?"女":"男"];return !!(t&&t.length)}
+/* 30分制等级线：27优秀 / 24良好 / 18及格 */
+function levelOf(v){
+  if(null==v||!isFinite(v))return null;
+  return v>=27?"优秀":v>=24?"良好":v>=18?"及格":"不及格"
+}
+function gradeIndex(n){var x=parseInt(n,10);return 1===x||2===x||3===x?x:2}
+function unitOf(n){return get(n).unit||""}
+function kindLabel(n){var k=get(n).kind;return "timed"===k?"计时":"measure"===k?"测量":"计数"}
+function weightOf(){return 0}
+function totalOf(student,bestFn){
+  var sum=0,cnt=0,gender="女"===student.gender?"女":"男";
+  IDS.forEach(function(pid){
+    if(!allowed(pid,gender))return;
+    var val=bestFn?bestFn(pid):null;
+    if(null==val)return;
+    var sc=scoreOf(pid,gender,val);
+    if(sc){sum+=sc.s;cnt++}
+  });
+  if(!cnt)return null;
+  return{total:Math.min(30,sum/3*0.3),w:cnt,n:cnt,raw:sum}
+}
+function fullOf(n){var a=GB[n]&&(GB[n]["男"]||GB[n]["女"]);return a?a[0][0]:120}
+return{LIST:LIST,IDS:IDS,get:get,has:function(n){return!!r[n]},isTimed:isTimed,
+  digitsOf:digitsOf,unitOf:unitOf,kindLabel:kindLabel,genderOf:genderOf,
+  allowed:allowed,listFor:listFor,clockOf:clockOf,
+  fmt:fmt,fmtUnit:fmtUnit,better:better,bestOf:bestOf,lastOf:lastOf,
+  rankRows:rankRows,rankByGender:rankByGender,scoreOf:scoreOf,scored:scored,
+  levelOf:levelOf,gradeIndex:gradeIndex,weightOf:weightOf,totalOf:totalOf,
+  fullOf:fullOf,GB:GB,GB_WEIGHT:{}}});

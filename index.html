@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#F7F9FC">
-<title>温笑体测记分</title>
+<title>体育中考评分</title>
 <link rel="manifest" href="manifest.json?sharecode=CHZSSC6P7N">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?sharecode=CHZSSC6P7N">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="温笑体测">
+<meta name="apple-mobile-web-app-title" content="体育中考评分">
 <link rel="preload" as="image" href="splash.jpg?sharecode=CHZSSC6P7N">
 <style>
 #splash{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:#1E40AF;opacity:1;transition:opacity .3s ease}
@@ -22,14 +22,14 @@
 html.no-splash #splash{display:none!important}
 </style>
 <script>try{var force=location.search.indexOf('splash=1')>-1;if(!force&&localStorage.getItem('pe_splash_day')===new Date().toDateString()){document.documentElement.className+=' no-splash';}}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=20261217-1240&sharecode=CHZSSC6P7N">
+<link rel="stylesheet" href="styles.css?v=20261218-1500&sharecode=CHZSSC6P7N">
 </head>
 <body data-tab="home">
-<div id="splash" aria-label="温笑体测记分欢迎你">
+<div id="splash" aria-label="体育中考评分欢迎你">
   <div class="sp-in">
     <img src="splash.jpg" alt="操场" width="800" height="600">
     <p class="sp-school">WENSMILE</p>
-    <p class="sp-hi">体测记分助手<br>欢迎使用</p>
+    <p class="sp-hi">体育中考评分<br>欢迎使用</p>
   </div>
   <p class="sp-skip">轻触跳过</p>
 </div>
@@ -110,7 +110,7 @@ html.no-splash #splash{display:none!important}
         </div>
         <p class="tip">两个人分开测时：一方点「备份全部数据」→ 发到微信 → 对方点「导入／合并备份」选<b>合并</b>，两份成绩并到一起。「名单」页有「从微信导入」和「备份并发送到微信」，手机上能直接调起微信发送。</p>
         <p class="tip">清空前会<b>自动下载一份完整备份</b>，还要再输入「清空」确认；云端只打删除标记、不物理删，需要时可用备份恢复。</p>
-        <p class="ver" id="appVer">温笑体测记分 · <b>v1.0.10</b>（2026-11-20）· 班级和人数均不设上限 · 已适配 iPhone 13 与大名单 · 数据存在本机</p>
+        <p class="ver" id="appVer">体育中考评分 · <b>v2.0.0</b>（2026-12-18）· 按中山市2027中考体育标准 · 每项线性折算成分值 · 总分=各项得分和÷3×0.3（封顶30）· 数据存在本机</p>
       </div>
     </section>
 
@@ -178,7 +178,7 @@ html.no-splash #splash{display:none!important}
           <button id="btnExport" class="btn">导出这张表</button>
           <button id="btnFinish2" class="btn primary">结束本轮</button>
         </div>
-        <p class="tip" id="finishTip">这里排的是<b>当前右上角选中的那个项目</b>，换项目排名就跟着换。「得分」是这一项的国标单项分（满分 100），「总分」是固定 5 项标准分的平均（未测按 0 分）。「结束本轮」只是把这一轮封存、轮次 +1，成绩早存进每个学生名下了，不点也不会丢。</p>
+        <p class="tip" id="finishTip">这里排的是<b>当前右上角选中的那个项目</b>，换项目排名就跟着换。「得分」是这一项按中考标准折算的分值（满分 120 或 100），「总分」是所考项目得分和÷3×0.3（封顶30，缺项按0）。「结束本轮」只是把这一轮封存、轮次 +1，成绩早存进每个学生名下了，不点也不会丢。</p>
       </div>
     </section>
 
@@ -198,7 +198,7 @@ html.no-splash #splash{display:none!important}
           <button id="btnExportAll" class="btn primary">导出总表 CSV</button>
           <button id="btnShareAll" class="btn">发送到微信</button>
         </div>
-        <p class="tip">第一列是姓名，后面每个项目一列，成绩右边的<b>蓝色小数字</b>就是这一项的国标得分；右边倒数第二列是<b>体测总分</b>，最后一列是<b>评价</b>，这两列一直贴在屏幕右边，不用滑到头也看得到。表格上方的<b>全班总平均分</b>＝所有已测学生的总分平均。表格可以左右滑动，姓名列固定在左边。</p>
+        <p class="tip">第一列是姓名，后面每个项目一列，成绩右边的<b>蓝色小数字</b>就是这一项的中考得分；右边倒数第二列是<b>中考总分(30)</b>，最后一列是<b>评价</b>，这两列一直贴在屏幕右边，不用滑到头也看得到。表格上方的<b>全班总平均分</b>＝所有已测学生的总分平均。表格可以左右滑动，姓名列固定在左边。</p>
         <p class="tip">每个项目都取<b>最好成绩</b>。评分按《国家学生体质健康标准（2014 年修订）》初中阶段单项评分表，按<b>年级</b>（初一/初二/初三）和性别取表，单项满分 100 分。<br><b>总分 = 固定 5 项标准分相加 ÷ 5</b>：男生（50米、1000米、立定跳远、坐位体前屈、引体向上），女生（50米、800米、立定跳远、坐位体前屈、仰卧起坐）；<b>没测的项目按 0 分算，分母始终是 5</b>，不会因为少测几项而变高。另外两项（男生 800米/仰卧起坐、女生 1000米/引体向上）成绩照常记，但不计分。<br><b>评价：</b>总分 <b>90 分及以上为优</b>、<b>80～90 为良</b>（不含 80）、<b>60～80 为合格</b>（不含 60）、<b>60 分以下为不合格</b>；一项都没测的显示「未测」。</p>
       </div>
     </section>
@@ -231,7 +231,7 @@ html.no-splash #splash{display:none!important}
             <button class="gbtn" data-g="2">初二</button>
             <button class="gbtn" data-g="3">初三</button>
           </div>
-          <span class="gsub" id="gradeHint">国标评分按年级取表</span>
+          <span class="gsub" id="gradeHint">中考评分标准（不分年级）</span>
         </div>
       </div>
 
@@ -305,11 +305,11 @@ html.no-splash #splash{display:none!important}
 
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=20261217-1240&sharecode=CHZSSC6P7N"></script>
+<script src="config.js?v=20261218-1500&sharecode=CHZSSC6P7N"></script>
 <script src="vendor/workbuddy-cloud-sdk.js?sharecode=CHZSSC6P7N"></script>
-<script src="local-auth.js?v=20261217-1240&sharecode=CHZSSC6P7N"></script>
-<script src="projects.js?v=20261217-1240&sharecode=CHZSSC6P7N"></script>
-<script src="quota.js?v=20261217-1240&sharecode=CHZSSC6P7N"></script>
+<script src="local-auth.js?v=20261218-1500&sharecode=CHZSSC6P7N"></script>
+<script src="projects.js?v=20261218-1500&sharecode=CHZSSC6P7N"></script>
+<script src="quota.js?v=20261218-1500&sharecode=CHZSSC6P7N"></script>
 <script>
 (function () {
   var pending = null;
@@ -339,7 +339,7 @@ html.no-splash #splash{display:none!important}
   else setTimeout(warm, 3000);
 })();
 </script>
-<script src="app.js?v=20261217-1240&sharecode=CHZSSC6P7N"></script>
+<script src="app.js?v=20261218-1500&sharecode=CHZSSC6P7N"></script>
 <script>
 (function () {
   if (!('serviceWorker' in navigator)) return;
@@ -354,7 +354,7 @@ html.no-splash #splash{display:none!important}
     });
   }
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js?v=20261217-1240', { updateViaCache: 'none' }).then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=20261218-1500', { updateViaCache: 'none' }).then(function (reg) {
       var update = function () { try { reg.update().catch(function () {}); } catch (e) {} };
       update();
       setInterval(update, 300000);
