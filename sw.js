@@ -1,8 +1,8 @@
 /* sw.js - 静态资源秒开；页面在线取新版，断网回退缓存 */
-var CACHE = 'wensmile-score-v20261217-1240';
-var SHARECODE = 'CHZSSC6P7N';
+var CACHE = 'wensmile-score-v20261218-1600';
+var SHARECODE = 'TXJATMXJTX';
 var Q = '?sharecode=' + SHARECODE;
-var V = '?v=20261217-1240&sharecode=' + SHARECODE;
+var V = '?v=20261218-1600&sharecode=' + SHARECODE;
 
 var ASSETS = [
   './index.html' + V,
